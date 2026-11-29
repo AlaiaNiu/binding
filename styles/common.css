@@ -1,10 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Rokkitt:ital,wght@0,100..900;1,100..900&family=Share+Tech+Mono&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Rokkitt:ital,wght@0,100..900;1,100..900&family=Share+Tech+Mono&display=swap');
 
 :root {
 	--color-bg: #cad8e9;
 	--color-fg: #1b1b1f;
 	--color-accent: #c44314;
 	--color-cards: #f9f7e6;
+	/* dark tint of each article's main color, for body text */
+	--color-ink: color-mix(in srgb, var(--color-fg), black 60%);
 
 	/* spacing */
 	--space-xs: 0.6rem;
@@ -25,17 +27,19 @@
 	--lineheight-lg: 1.75;
 
 	/* lines thickness */
+	--line-xthin:0.125rem;
 	--line-thin: 0.2rem;
-	--line-thick: 0.4rem
+	--line-thick: 0.4rem;
 
 	/* fonts */
-	--font-head: "Rokkitt", serif;
+	--font-head: "Rubik Dirt", sans-serif;
+	--font-subhead: "Rokkitt", serif;
 	--font-body: "Inter Tight", sans-serif;
 	--font-mono: "Share Tech Mono", monospace;
 
 	/* layout */
-	--page-margin: clamp(1.5rem, 4vw, 4rem);
 	--page-width: 75rem;
+	--page-margin: clamp(1.5rem, 4vw, 4rem);
 }
 
 html {
@@ -53,7 +57,8 @@ main {
 }
 
 body > header {
-	padding-block-start: calc(var(--page-margin) * 0.75);
+	padding-block-start: calc(var(--page-margin) * 0.5);
+	inline-size: calc(100% - 2 * var(--page-margin));
 }
 
 /* links */
@@ -77,15 +82,16 @@ em {
 	padding-inline: calc(var(--space-xs) / 2);
 }
 
-
 /* headings */
 h1, h2 {
 	font-family: var(--font-head);
-	font-weight: 700;
+	font-weight: 500;
 	line-height: var(--lineheight-sm);
 	text-wrap: balance;
 	font-size: var(--type-md);
 }
+
+
 
 h2 {
 	display: flex;
@@ -125,7 +131,7 @@ h2 {
 	text-decoration: none;
 }
 
-/* hover to fill the nav outline */
+/* hover to fill the nav outline to make it soild */
 .menu ol a:hover,
 .menu ol a:focus-visible {
 	border-style: solid;
@@ -160,7 +166,7 @@ h2 {
 
 .article-header {
 	border-block-end: solid;
-	border-inline-start: solid;
+
 	padding: var(--space-sm);
 }
 
@@ -168,6 +174,7 @@ h2 {
 	font-size: var(--type-lg);
 	text-transform: uppercase;
 	overflow-wrap: anywhere;
+	color: var(--color-ink);
 }
 
 .subtitle {
@@ -190,19 +197,26 @@ h2 {
 section {
 	padding-block: var(--space-md);
 
+	/* every element that follows a sibling gets top margin */
 	> * + * {
 		margin-block-start: var(--space-sm);
 	}
 
+	/* (father-> section) dashed line between sections */
+	& + & {
+		border-block-start: var(--line-thin) dashed;
+	}
+
 	.section-title {
-		color: var(--color-fg);
+		color: var(--color-ink);
+		font-family: var(--font-head);
+	}
+
+	.article section p {
+		color: var(--color-ink);
 	}
 }
 
-/* tear line between sections */
-section + section {
-	border-block-start: var(--line-thin) dashed;
-}
 
 /* pull quote */
 .pull-quote {
@@ -256,7 +270,7 @@ footer {
 	display: block;
 	inline-size: 5rem;
 	color: var(--color-fg);
-	margin-block-end: var(--space-xs);
+	margin-block: var(--space-xs);
 
 	rect {
 		fill: none;
@@ -273,7 +287,7 @@ footer {
 
 	text {
 		fill: currentColor;
-		font-family: "Rokkitt", serif;
+		font-family:var(--font-subhead);
 		font-weight: 800;
 		font-size: 30px;
 		text-anchor: middle;
@@ -285,10 +299,32 @@ footer {
 		font-size: var(--type-xl);
 	}
 
+	h2 {
+		font-size: calc(var(--type-md) * 1.25);
+	}
+
+	.article-header {
+		display: grid;
+		grid-template-columns: 1fr 2fr;
+		column-gap: var(--space-lg);
+		align-items: start;
+		padding-inline: 0;
+	}
+
+	.article-header hgroup {
+		grid-column: 2;
+		grid-row: 1 / span 3;
+	}
+
+	.article-title {
+		font-size: clamp(var(--type-lg), 4vw, var(--type-xl));
+	}
+
+
 	.article section {
 		position: relative;
 		display: grid;
-		grid-template-columns: 1fr 3fr;
+		grid-template-columns: 1fr 2fr;
 		column-gap: var(--space-lg);
 		align-items: start;
 		padding-block: var(--space-lg);
@@ -298,7 +334,7 @@ footer {
 		content: '';
 		position: absolute;
 		inset-block: var(--space-lg);
-		inset-inline-start: 25%;
+		inset-inline-start: 33%;
 		border-inline-start: var(--line-thin) dashed;
 	}
 
