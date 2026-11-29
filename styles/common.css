@@ -125,6 +125,12 @@ h2 {
 	text-decoration: none;
 }
 
+/* hover to fill the nav outline */
+.menu ol a:hover,
+.menu ol a:focus-visible {
+	border-style: solid;
+}
+
 .menu ol {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
