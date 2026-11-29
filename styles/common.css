@@ -246,6 +246,34 @@ footer {
 	padding-block: var(--space-sm);
 }
 
+.logo {
+	display: block;
+	inline-size: 5rem;
+	color: var(--color-fg);
+	margin-block-end: var(--space-xs);
+
+	rect {
+		fill: none;
+		stroke: currentColor;
+	}
+
+	.logo-outer {
+		stroke-width: 3;
+	}
+
+	.logo-inner {
+		stroke-width: 1.5;
+	}
+
+	text {
+		fill: currentColor;
+		font-family: "Rokkitt", serif;
+		font-weight: 800;
+		font-size: 30px;
+		text-anchor: middle;
+	}
+}
+
 @media (width >= 60rem) {
 	h1 {
 		font-size: var(--type-xl);
