@@ -7,6 +7,8 @@
 	--corner-cut: 1.5rem;
 }
 
+/* (GitHub Copilot): corner-cut effect for the nav，using clip-path polygon with a --corner-cut variable;
+Chat: https://github.com/AlaiaNiu/binding/blob/c0ca62d9b54b81cd82eb80a16f9a124b8bbea014/copilot-chats/nav01-corner-cut.md */
 .menu .current{
 	position: relative;
 	clip-path: polygon(0 0, calc(100% - var(--corner-cut)) 0, 100% var(--corner-cut), 100% 100%, 0 100%);

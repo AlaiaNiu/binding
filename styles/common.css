@@ -220,7 +220,7 @@ section {
 	}
 }
 
-/* pull quote */
+/* (GitHub Copilot): pull quote card Chat: https://github.com/AlaiaNiu/binding/blob/c0ca62d9b54b81cd82eb80a16f9a124b8bbea014/copilot-chats/pull-quote.md */
 .pull-quote {
 	max-inline-size: min(30rem, 100% - 2 * var(--space-xs));
 	margin: var(--space-lg) auto;
