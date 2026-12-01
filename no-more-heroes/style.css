@@ -4,7 +4,7 @@
 	--color-accent: #174cb5;
 }
 
-
+/* cross out the article couponn*/
 .menu .current {
 	position: relative;
 	overflow: hidden;
@@ -19,9 +19,28 @@
 	rotate: 45deg;
 }
 
+.pull-quote {
+	position: relative;
+	overflow: hidden;
+}
+
+.pull-quote p::after {
+	content: "";
+	position: absolute;
+	inset-inline: -25%;
+	inset-block-start: 1.1rem;
+	border-block-start: var(--line-thin) solid var(--color-bg);
+	/* measured by eye */
+	rotate: 6deg;
+}
+
 @media (width >= 60rem) {
 	.menu .current::after {
 		rotate: 8.7deg;
 	}
+
+	.pull-quote p::after {
+	rotate: 4deg;
+}
 }
 

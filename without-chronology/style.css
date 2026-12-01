@@ -24,3 +24,16 @@
 	rotate: 45deg;
 }
 
+/* same cut corner as the current coupon in the nav, scaled up for the larger card */
+.pull-quote {
+	/* the outline sits outside the box, so the clip has to reach out that far */
+	--edge: calc(-1 * var(--space-xs));
+	--cut: calc(var(--corner-cut) * 2.5);
+	clip-path: polygon(
+		var(--edge) var(--edge),
+		calc(100% - var(--edge) - var(--cut)) var(--edge),
+		calc(100% - var(--edge)) calc(var(--edge) + var(--cut)),
+		calc(100% - var(--edge)) calc(100% - var(--edge)),
+		var(--edge) calc(100% - var(--edge))
+	);
+}

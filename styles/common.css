@@ -91,7 +91,10 @@ h1, h2 {
 	font-size: var(--type-md);
 }
 
-
+h1 {
+	font-size: clamp(var(--type-lg), 11vw, 9rem);
+	line-height: 0.95;
+}
 
 h2 {
 	display: flex;
@@ -166,15 +169,15 @@ h2 {
 
 .article-header {
 	border-block-end: solid;
-
-	padding: var(--space-sm);
+	padding-block: var(--space-sm);
 }
 
 .article-title {
-	font-size: var(--type-lg);
+	font-size: clamp(var(--type-md), 7vw, var(--type-lg));
 	text-transform: uppercase;
 	overflow-wrap: anywhere;
 	color: var(--color-ink);
+	line-height: 1.1;
 }
 
 .subtitle {
@@ -209,14 +212,13 @@ section {
 
 	.section-title {
 		color: var(--color-ink);
-		font-family: var(--font-head);
+		font-family: var(--font-subhead);
 	}
 
-	.article section p {
+	p {
 		color: var(--color-ink);
 	}
 }
-
 
 /* pull quote */
 .pull-quote {
@@ -227,7 +229,7 @@ section {
 	outline: var(--space-xs) solid color-mix(in srgb, var(--color-fg) 25%, var(--color-cards));
 	background-color: var(--color-cards);
 
-	font-family: var(--font-head);
+	font-family: var(--font-subhead);
 	font-size: calc((var(--type-sm) + var(--type-md)) / 2);
 	line-height: var(--lineheight-sm);
 	text-align: center;
@@ -242,7 +244,8 @@ section {
 .pull-quote::after {
 	display: block;
 	padding: var(--space-xs);
-	font-size: var(--type-xs);
+	font-size: var(--type-sm);
+	font-weight: 700;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
 }
@@ -303,23 +306,21 @@ footer {
 		font-size: calc(var(--type-md) * 1.25);
 	}
 
+	.pull-quote::before {
+		font-size: var(--type-md);
+	}
+
 	.article-header {
 		display: grid;
 		grid-template-columns: 1fr 2fr;
 		column-gap: var(--space-lg);
 		align-items: start;
-		padding-inline: 0;
 	}
 
 	.article-header hgroup {
 		grid-column: 2;
 		grid-row: 1 / span 3;
 	}
-
-	.article-title {
-		font-size: clamp(var(--type-lg), 4vw, var(--type-xl));
-	}
-
 
 	.article section {
 		position: relative;
