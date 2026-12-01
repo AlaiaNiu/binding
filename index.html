@@ -15,10 +15,12 @@
 		<header>
 			<!-- svg created by claude -->
 			<svg class="logo" viewBox="0 0 120 60" aria-hidden="true">
-				<rect class="logo-outer" x="3" y="3" width="114" height="54" rx="27" />
-				<rect class="logo-inner" x="9" y="9" width="102" height="42" rx="21" />
+				<ellipse class="logo-outer" cx="60" cy="30" rx="57" ry="27" />
+				<ellipse class="logo-inner" cx="60" cy="30" rx="52" ry="22" />
 				<text x="60" y="40">C.R.B</text>
 			</svg>
+
+			<!-- &nbsp; prevents "Book" from wrapping alone on the last line on mobile -->
 			<h1>Common Ration&nbsp;Book</h1>
 
 			<nav>
@@ -60,17 +62,19 @@
 					</li>
 				</ol>
 			</nav>
-				<!-- notices printed on real ration book -->
-			<ol class="instructions">
-				<li>
-					<span class="instruction">Instruction 01</span>
-					Never buy rationed goods without ration stamps
-				</li>
-				<li>
-					<span class="instruction">Instruction 02</span>
-					Never pay more than the legal price
-				</li>
-			</ol>
+
+			<!-- notices printed on real ration books, scrolling -->
+			<div class="instructions">
+				<ol>
+					<li>Never buy rationed goods without ration stamps</li>
+					<li>Never pay more than the legal price</li>
+				</ol>
+				<!-- second copy so the loop has no gap; hidden from screen readers so it is not read twice -->
+				<ol aria-hidden="true">
+					<li>Never buy rationed goods without ration stamps</li>
+					<li>Never pay more than the legal price</li>
+				</ol>
+			</div>
 		</header>
 
 		<main>
@@ -82,6 +86,7 @@
 
 		<footer class="colophon">
 			<h2>Colophon</h2>
+			<!-- making a form for the ration book styling -->
 			<dl>
 				<div>
 					<dt>Issued by</dt>
@@ -99,7 +104,7 @@
 				</div>
 				<div>
 					<dt>Set in</dt>
-					<dd><cite>Tomorrow</cite>, <cite>Inter Tight</cite>, <cite>Share Tech Mono</cite></dd>
+					<dd><cite>Rubik Dirt</cite>, <cite>Rokkitt</cite>, <cite>Inter Tight</cite>, <cite>Share Tech Mono</cite></dd>
 				</div>
 				<div>
 					<dt>Assembled by</dt>
