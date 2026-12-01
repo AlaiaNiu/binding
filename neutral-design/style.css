@@ -18,13 +18,8 @@
 
 }
 
-.pull-quote::after {
-	font-size: var(--text-md);
-	content: "03";
+.pull-quote::before {
+	border-block-end: 0.25em dashed var(--color-cards);
 }
 
-.pull-quote::after {
-	content: "";
-	background-color: var(--color-fg);
-	border-block-start: var(--line-thin) dashed var(--color-cards);
-}
+
