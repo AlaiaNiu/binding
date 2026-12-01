@@ -132,7 +132,7 @@ body > header {
 	margin-inline: auto;
 }
 
-/* two identical lists slide left together, the second fills in behind the first */
+/* (GitHub Copilot): https://github.com/AlaiaNiu/binding/blob/7e8941da2e2526b678c6640447721145c20c7d91/copilot-chats/instruction-animation.mdtwo identical lists slide left together, the second fills in behind the first */
 .instructions {
 	display: flex;
 	overflow: hidden;
@@ -187,7 +187,7 @@ body > footer {
 }
 
 .colophon dl > div + div {
-	border-block-start: 1px solid var(--color-fg);
+	border-block-start: var(--line-xthin) solid var(--color-fg);
 }
 
 .colophon dt {
@@ -212,7 +212,6 @@ body > footer {
 	background-color: var(--color-fg);
 }
 
-
 @media (width >= 60rem) {
 	h1 {
 	margin-block-start: var(--space-sm);
@@ -226,7 +225,6 @@ body > footer {
 		margin-inline: auto;
 	}
 
-	/* card height */
 	.card {
 		margin-inline: -1rem;
 		animation: none;
@@ -238,7 +236,6 @@ body > footer {
 	}
 
 	.coupon-min strong {
-
 		font-size: 10rem;
 	}
 
@@ -255,12 +252,6 @@ body > footer {
 	.colophon div {
 		display: grid;
 		grid-template-columns: 12rem 1fr;
-	}
-
-	.introduction p,
-	.colophon dl,
-	.colophon-note {
-		grid-column: 2;
 	}
 
 }
