@@ -68,9 +68,18 @@ h1 {
 }
 
 /* placement for the cards，margin block start measured by eyes */
-.card-1 { grid-column: 3 / 7; grid-row: 1; background-color: #ecedf3; --rotate: -2deg; --number: #e39962; }
-.card-2 { grid-column: 1 / 5; grid-row: 2; margin-block-start: -2.8rem; background-color: #f4f6f1; --rotate: 2deg; --number: rgb(from #989fb8 r g b /60%);  --ratio: 1 / 1; }
-.card-3 { grid-column: 3 / 7; grid-row: 3; margin-block-start: -2.8rem; background-color: #ebe6d6; --rotate: -1deg; --number: rgb(from #5b9d85 r g b / 60%); }
+.card-1 { grid-column: 3 / 7; grid-row: 1; --ink: #e39962; --rotate: -2deg; }
+.card-2 { grid-column: 1 / 5; grid-row: 2; margin-block-start: -2.8rem; --ink: #989fb8; --rotate: 2deg; --ratio: 1 / 1; }
+.card-3 { grid-column: 3 / 7; grid-row: 3; margin-block-start: -2.8rem; --ink: #5b9d85; --rotate: -1deg; }
+
+.card {
+	background-color: var(--ink);
+	--number: var(--ink);
+}
+
+.card a {
+	background-color: var(--color-cards);
+}
 
 /* scrolling driven animation */
 @keyframes ticket-grow {
