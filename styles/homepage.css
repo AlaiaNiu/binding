@@ -9,6 +9,7 @@ header {
 }
 
 /* homepage logo: bigger, centered, animates on its own */
+/* (GitHub Copilot): https://github.com/AlaiaNiu/binding/blob/d38e5eea238edb75955b61a69f4f267d364604dd/copilot-chats/svg-animation.md */
 .logo-home {
 	inline-size: 8rem;
 	block-size: auto;
@@ -181,11 +182,10 @@ body > header {
 	margin-block: var(--space-md);
 	background-color: var(--color-fg);
 	color: var(--color-bg);
-	font-family: var(--font-mono);
+	font-family: var(--font-subhead);
+	font-weight: 700;
 	font-size: var(--type-sm);
-	letter-spacing: 0.05em;
 	text-transform: uppercase;
-	/* torn bottom edge, same as nav and pull quote */
 	background-image: linear-gradient(to right, var(--color-bg) 50%, transparent 50%);
 	background-size: 0.5em 0.25em;
 	background-repeat: repeat-x;
@@ -193,9 +193,7 @@ body > header {
 }
 
 .instructions li {
-	padding: var(--space-sm) var(--space-md);
-	line-height: var(--lineheight-md);
-	color: inherit;
+	padding: var(--space-sm);
 }
 
 .instructions li + li {
@@ -239,7 +237,6 @@ body > footer {
 
 .colophon dt {
 	font-family: var(--font-head);
-
 	font-size: var(--type-xs);
 	letter-spacing: 0.06em;
 	text-transform: uppercase;

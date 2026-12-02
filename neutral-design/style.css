@@ -7,19 +7,19 @@
 
 
 /* pilling */
+/* teeth drawn inside the bottom edge, so the nav stays the same height */
 .menu .current {
-	background-color: var(--color-fg);
-	/* 3 edge color need to fit the color of the nav when clicked*/
-	border-color: var(--color-fg);
-	color: var(--color-bg);
-	/* adjusting the size of the taring edges */
-	border-block-end: 0.25em dashed var(--color-bg);
-	border-inline-width: 0;
-
+	/* adding soild gradient to make little square on the edge */
+	background-image: linear-gradient(to right, var(--color-bg) 50%, transparent 50%);
+	background-size: 0.5em 0.25em;
+	background-repeat: repeat-x;
+	background-position: bottom;
 }
+
 
 .pull-quote::before {
-	border-block-end: 0.25em dashed var(--color-cards);
+	background-image: linear-gradient(to right, var(--color-cards) 50%, transparent 50%);
+	background-size: 0.5em 0.25em;
+	background-repeat: repeat-x;
+	background-position: bottom;
 }
-
-
