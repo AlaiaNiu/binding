@@ -14,17 +14,7 @@ Chat: https://github.com/AlaiaNiu/binding/blob/c0ca62d9b54b81cd82eb80a16f9a124b8
 	clip-path: polygon(0 0, calc(100% - var(--corner-cut)) 0, 100% var(--corner-cut), 100% 100%, 0 100%);
 }
 
-.menu .current::after {
-	content: "";
-	position: absolute;
-	/* massured by eyes, not magic number, visual alignemnts */
-	inset-block-start: calc(var(--corner-cut) * -0.73);
-	inset-inline-end: calc(var(--corner-cut) * -0.73);
-	inline-size: calc(var(--corner-cut) * 1.4);
-	block-size: calc(var(--corner-cut) * 1.4);
-	border-block-end: var(--line-thin) solid;
-	rotate: 45deg;
-}
+
 
 /* same cut corner as the current coupon in the nav, scaled up for the larger card */
 .pull-quote {
