@@ -1,8 +1,6 @@
 :root{
 	--color-bg: #F6EED4;
 	--color-fg: #5b9d85;
-	--color-accent: #71383E;
-
 }
 
 
@@ -22,4 +20,11 @@
 	background-size: 0.5em 0.25em;
 	background-repeat: repeat-x;
 	background-position: bottom;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--color-bg: #101a16;
+		--color-fg: #8cc7ad;
+	}
 }

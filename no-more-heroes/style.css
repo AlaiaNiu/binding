@@ -1,7 +1,6 @@
 :root{
 	--color-bg: #F6EED4;
 	--color-fg: #717ca4;
-	--color-accent: #174cb5;
 }
 
 /* cross out the article couponn*/
@@ -42,5 +41,12 @@
 	.pull-quote p::after {
 	rotate: 4deg;
 }
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--color-bg: #15171f;
+		--color-fg: #a6afd4;
+	}
 }
 
