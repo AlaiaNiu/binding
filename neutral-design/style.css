@@ -21,9 +21,23 @@
 	background-position: bottom;
 }
 
+/* Accessibility */
 @media (prefers-color-scheme: dark) {
 	:root {
 		--color-bg: #101a16;
+		--color-fg: #8cc7ad;
+	}
+}
+
+@media (prefers-contrast: more) {
+	:root {
+		--color-fg: #243f35;
+	}
+}
+
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+	:root {
+		--color-bg: black;
 		--color-fg: #8cc7ad;
 	}
 }

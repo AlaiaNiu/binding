@@ -103,6 +103,12 @@ h2 {
 	column-gap: var(--space-xs);
 }
 
+mark {
+	padding-inline: calc(var(--space-xs) / 2);
+	background-color: var(--color-accent);
+	color: var(--color-bg);
+}
+
 /* nav sticky */
 .menu {
 	position: sticky;
@@ -173,6 +179,11 @@ h2 {
 	background-color: var(--color-fg);
 	color: var(--color-bg);
 	border-color: var(--color-fg);
+}
+
+/* show though the outline */
+.menu .current:focus-visible {
+	outline-offset: calc(-2 * var(--line-thick));
 }
 
 .article-header {

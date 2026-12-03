@@ -170,12 +170,6 @@ h1 {
 	color: var(--color-cards);
 }
 
-mark {
-	padding-inline: calc(var(--space-xs) / 2);
-	background-color: var(--color-accent);
-	color: var(--color-bg);
-}
-
 /* header width */
 body > header {
 	inline-size: min(var(--page-width), 100% - 2 * var(--page-margin));
@@ -215,6 +209,10 @@ main,
 body > footer {
 	inline-size: min(60rem, 100% - 2 * var(--page-margin));
 	margin-inline: auto;
+}
+
+figcaption {
+	opacity: 0.8;
 }
 
 .colophon {

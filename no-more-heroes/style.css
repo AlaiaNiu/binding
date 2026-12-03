@@ -43,6 +43,7 @@
 }
 }
 
+/* Accessibility */
 @media (prefers-color-scheme: dark) {
 	:root {
 		--color-bg: #15171f;
@@ -50,3 +51,15 @@
 	}
 }
 
+@media (prefers-contrast: more) {
+	:root {
+		--color-fg: #2d3242;
+	}
+}
+
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+	:root {
+		--color-bg: black;
+		--color-fg: #a6afd4;
+	}
+}
