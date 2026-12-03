@@ -1,6 +1,5 @@
-<!-- without color bg stuff -->
-<!-- favicon version of the site logo (see index.html for the inline one);
-	     colors are set as attributes because a favicon can't read common.css -->
+<!-- (GitHub Copilot): https://github.com/AlaiaNiu/binding/blob/23765cea0f6a2faae75acb55f3ed804c24913e57/copilot-chats/favicon-adding.md -->
+<!-- favicon version of the site logo; all black 000 and white fff for the color, the class has been deleted font size adapt the one in common css  -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 5 160 150">
 	<rect x="5" y="5" width="160" height="150" fill="#000" />
 	<rect x="5" y="5" width="160" height="150" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="0 10" stroke-linecap="round" />

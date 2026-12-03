@@ -67,8 +67,9 @@ a {
 	text-decoration: underline;
 }
 
+/* outline for people using keyboard jumping*/
 :focus-visible {
-	outline: var(--line-thin) solid var(--color-cards);
+	outline: var(--line-thick) solid currentColor;
 	outline-offset: 0.2em;
 }
 
@@ -99,7 +100,7 @@ h1 {
 
 h2 {
 	display: flex;
-	column-gap: var(--space-sm);
+	column-gap: var(--space-xs);
 }
 
 /* nav sticky */
@@ -175,10 +176,10 @@ h2 {
 }
 
 .article-header {
-	padding: var(--space-md) var(--space-md) var(--space-sm);
+	padding: var(--space-sm);
 	background-color: var(--color-fg);
 	color: var(--color-bg);
-	margin-block-start: var(--space-md);
+	margin-block-start: var(--space-sm);
 }
 
 .article-title {
@@ -220,7 +221,7 @@ section {
 
 	.section-title {
 		color: var(--color-ink);
-		font-family: var(--font-subhead);
+		font-family: var(--font-head);
 	}
 
 	p {
@@ -232,7 +233,7 @@ section {
 /* (GitHub Copilot): pull quote card Chat: https://github.com/AlaiaNiu/binding/blob/c0ca62d9b54b81cd82eb80a16f9a124b8bbea014/copilot-chats/pull-quote.md */
 .pull-quote {
 	max-inline-size: min(30rem, 100% - 2 * var(--space-xs));
-	margin: var(--space-lg) auto;
+	margin: var(--space-md) auto;
 	border: var(--line-thin) solid var(--color-fg);
 	/* adding a little background color for the quote */
 	outline: var(--space-xs) solid color-mix(in srgb, var(--color-fg) 25%, var(--color-cards));
@@ -335,17 +336,19 @@ footer {
 }
 
 @media (width >= 60rem) {
-
 	.menu .logo {
 		block-size: 100%;
 	}
 
 	h1 {
-		font-size: var(--type-xl);
+		font-size: clamp(var(--type-xl), 12vw, 10rem);
 	}
 
 	h2 {
 		font-size: calc(var(--type-md) * 1.25);
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-xs);
 	}
 
 	.pull-quote::before {
@@ -394,6 +397,10 @@ footer {
 
 	.article section > h2 + * {
 		margin-block-start: 0;
+	}
+
+	footer {
+		text-align: end;
 	}
 }
 

@@ -54,7 +54,7 @@ h1 {
 /* homepage nav card style for all three */
 .cards {
 	padding: var(--space-sm);
-	max-inline-size: 38rem;
+	max-inline-size: 30rem;
 	margin-inline: auto;
 	display: grid;
 	grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -79,7 +79,6 @@ h1 {
 	/* motion on website */
 	transition: all 0.4s ease;
 	transform: rotate(var(--rotate));
-	aspect-ratio: var(--ratio, 5 / 6);
 	padding: var(--space-xs);
 
 	background-color: var(--ink);
@@ -201,19 +200,6 @@ body > header {
 	color: var(--color-accent);
 }
 
-
-@keyframes ticker {
-	to {
-		translate: -100%;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.instructions ol {
-		animation: none;
-	}
-}
-
 /* colophon ticket list style*/
 main,
 body > footer {
@@ -261,11 +247,7 @@ body > footer {
 
 }
 
-@media (width >= 40rem) and (width < 60rem) {
-	.cards {
-		max-inline-size: 30rem;
-	}
-}
+
 
 @media (width >= 60rem) {
 	h1 {
@@ -281,6 +263,7 @@ body > footer {
 	}
 
 	.card {
+		aspect-ratio: var(--ratio, 5 / 6);
 		margin-inline: -1rem;
 		animation: none;
 	}
@@ -300,19 +283,16 @@ body > footer {
 		font-size: var(--type-sm);
 	}
 
+	/* letter flies out on ipad size  */
 	.coupon-min strong {
-		font-size: 10rem;
-	}
-
-	.warning li {
-		grid-template-columns: 9rem 1fr;
-		align-items: baseline;
-		gap: var(--space-sm);
+		font-size: min(10vw, 10rem);
 	}
 
 	.warning li {
 		grid-template-columns: auto auto;
 		justify-content: center;
+		align-items: baseline;
+		column-gap: var(--space-sm);
 		font-size: var(--type-md);
 	}
 
@@ -323,5 +303,9 @@ body > footer {
 
 	.colophon dd {
 		grid-column: 2;
+	}
+
+	footer {
+		text-align: start;
 	}
 }
