@@ -1,0 +1,15 @@
+<!-- without color bg stuff -->
+<!-- favicon version of the site logo (see index.html for the inline one);
+	     colors are set as attributes because a favicon can't read common.css -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 5 160 150">
+	<rect x="5" y="5" width="160" height="150" fill="#000" />
+	<rect x="5" y="5" width="160" height="150" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="0 10" stroke-linecap="round" />
+	<line x1="12" y1="88" x2="158" y2="88" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 4" />
+	<line x1="58.3" y1="94" x2="58.3" y2="149" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 4" />
+	<line x1="111.7" y1="94" x2="111.7" y2="149" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 4" />
+	<path d="M28 46 Q85 0 142 46 Q85 92 28 46 Z" fill="#fff" />
+	<circle cx="85" cy="46" r="21" fill="#000" />
+	<text x="31.7" y="136" fill="#fff" font-size="40" text-anchor="middle">C</text>
+	<text x="85" y="136" fill="#fff" font-size="40" text-anchor="middle">R</text>
+	<text x="138.3" y="136" fill="#fff" font-size="40" text-anchor="middle">B</text>
+</svg>

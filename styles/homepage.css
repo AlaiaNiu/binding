@@ -3,11 +3,6 @@ header {
 	text-align: center;
 }
 
-header {
-	font-family: var(--font-head);
-	text-align: center;
-}
-
 /* homepage logo: bigger, centered, animates on its own */
 /* (GitHub Copilot): https://github.com/AlaiaNiu/binding/blob/d38e5eea238edb75955b61a69f4f267d364604dd/copilot-chats/svg-animation.md */
 .logo-home {
