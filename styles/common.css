@@ -77,8 +77,8 @@ p {
 	text-wrap: pretty;
 }
 
+
 em {
-	font-weight: 400;
 	background-color: var(--color-fg);
 	color: var(--color-bg);
 	padding-inline: calc(var(--space-xs) / 2);
@@ -131,15 +131,6 @@ mark {
 	padding-inline: max(var(--page-margin), (100% - var(--page-width)) / 2);
 }
 
-.menu .home {
-	display: flex;
-	align-items: center;
-	padding-inline: var(--space-sm);
-	background-color: var(--color-fg);
-	color: var(--color-bg);
-	text-transform: uppercase;
-	font-size: var(--type-sm);
-}
 
 .menu a {
 	text-decoration: none;
@@ -212,7 +203,7 @@ mark {
 	font-size: var(--type-xs);
 	line-height: var(--lineheight-md);
 	text-transform: uppercase;
-	margin: 0;
+
 }
 
 
@@ -295,11 +286,6 @@ footer {
 	/* eye measure though phone */
 	block-size: 4.8rem;
 	aspect-ratio: 160 / 150;
-	color: var(--color-fg);
-
-	svg {
-		display: block;
-	}
 
 	.logo-sheet,
 	.logo-iris {
@@ -357,18 +343,11 @@ footer {
 
 	h2 {
 		font-size: calc(var(--type-md) * 1.25);
-		display: flex;
-		flex-direction: column;
 		gap: var(--space-xs);
 	}
 
 	.pull-quote::before {
 		font-size: var(--type-md);
-	}
-
-	.article-header hgroup {
-		grid-column: 2;
-		grid-row: 1 / span 3;
 	}
 
 	.article section {
@@ -378,14 +357,7 @@ footer {
 		column-gap: var(--space-lg);
 		align-items: start;
 		padding-block: var(--space-lg);
-	}
-
-	.article section::before {
-		content: '';
-		position: absolute;
-		inset-block: var(--space-lg);
-		inset-inline-start: 37%;
-		border-inline-start: var(--line-thin) dashed;
+		font-size: var(--type-sm);
 	}
 
 	.article section > * {
