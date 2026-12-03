@@ -415,6 +415,7 @@ footer {
 	text-transform: uppercase;
 }
 
+/* Accessibility */
 @media (prefers-color-scheme: dark) {
 	:root {
 		--color-bg: #141a24;
