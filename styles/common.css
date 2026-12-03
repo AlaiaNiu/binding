@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Rokkitt:ital,wght@0,100..900;1,100..900&family=Share+Tech+Mono&display=swap');
 
 :root {
-	--color-bg: #cad8e9;
+	--color-bg: #f8f3e3;
 	--color-fg: #1b1b1f;
 	--color-accent: #c44314;
 	--color-cards: #f9f7e6;
@@ -405,9 +405,10 @@ footer {
 }
 
 .print-note {
-	margin-block-start: var(--space-md);
-	padding-block-start: var(--space-xs);
-	border-block-start: var(--line-thin) dashed;
+	margin-block-start: var(--space-sm);
+	padding: var(--space-xs) var(--space-sm);
+	background-color: var(--color-fg);
+	color: var(--color-bg);
 	font-family: var(--font-mono);
 	font-size: var(--type-xs);
 	letter-spacing: 0.05em;

@@ -1,3 +1,7 @@
+:root{
+	--color-bg: #d7e4f3;
+}
+
 header {
 	font-family: var(--font-head);
 	text-align: center;
@@ -82,7 +86,6 @@ h1 {
 	padding: var(--space-xs);
 
 	background-color: var(--ink);
-	--number: var(--ink);
 
 	/* scrolling animation for mobile zoom in and out a little*/
 	@supports (animation-range: cover) {
@@ -105,6 +108,7 @@ h1 {
 	font-size: var(--type-sm);
 	display: flex;
 	flex-direction: column;
+	/* fills the coupon on desktop */
 	min-block-size: 100%;
 	background-color: var(--color-cards);
 	border: var(--line-xthin) solid var(--color-fg);
@@ -147,7 +151,7 @@ h1 {
 	font-size: clamp(2rem, 9vw, 10rem);
 	line-height: 1;
 	margin-inline-start: auto;
-	color: var(--number);
+	color: var(--ink);
 }
 
 /* keep the label on one line */
@@ -156,8 +160,8 @@ h1 {
 }
 
 .coupon-time {
-	background-color: #2a2e39;
-	color: #f6eed4;
+	background-color: var(--color-fg);
+	color: var(--color-cards);
 }
 
 mark {
@@ -166,13 +170,13 @@ mark {
 	color: var(--color-bg);
 }
 
-/* one shared width for the intro and the colophon */
+/* header width */
 body > header {
 	inline-size: min(var(--page-width), 100% - 2 * var(--page-margin));
 	margin-inline: auto;
 }
 
-/* (GitHub Copilot): https://github.com/AlaiaNiu/binding/blob/7e8941da2e2526b678c6640447721145c20c7d91/copilot-chats/instruction-animation.mdtwo lists slide left together, the second fills in behind the first */
+/* (GitHub Copilot): https://github.com/AlaiaNiu/binding/blob/7e8941da2e2526b678c6640447721145c20c7d91/copilot-chats/instruction-animation.mdtwo warning page but changed style */
 .warning {
 	margin-block-start: var(--space-md);
 	border: var(--line-thin) solid var(--color-fg);
@@ -192,7 +196,7 @@ body > header {
 
 /* line in between */
 .warning li + li {
-	border-top: var(--line-xthin) solid var(--color-fg);
+	border-block-start: var(--line-xthin) solid var(--color-fg);
 }
 
 .warning li span {
@@ -200,11 +204,16 @@ body > header {
 	color: var(--color-accent);
 }
 
-/* colophon ticket list style*/
+/* shared width for the intro, the colophon and the footer */
 main,
 body > footer {
 	inline-size: min(60rem, 100% - 2 * var(--page-margin));
 	margin-inline: auto;
+}
+
+.colophon {
+	border-block-start: var(--line-thin) solid var(--color-fg);
+	padding-block-start: var(--space-md);
 }
 
 .colophon h2 {
@@ -214,12 +223,6 @@ body > footer {
 .colophon dl {
 	border: var(--line-thin) solid var(--color-fg);
 }
-
-.colophon {
-	border-block-start: var(--line-thin) solid var(--color-fg);
-	padding-block-start: var(--space-md);
-}
-
 
 .colophon dl > div {
 	padding: var(--space-xs);
@@ -251,8 +254,7 @@ body > footer {
 
 @media (width >= 60rem) {
 	h1 {
-	margin-block-start: var(--space-sm);
-	font-size: 10rem;
+	font-size: clamp(var(--type-xl), 12vw, 10rem);
 	}
 
 	.cards {
@@ -283,7 +285,7 @@ body > footer {
 		font-size: var(--type-sm);
 	}
 
-	/* letter flies out on ipad size  */
+	/* letter fly out on ipad size，shrink with viewpoint to stay inside */
 	.coupon-min strong {
 		font-size: min(10vw, 10rem);
 	}
