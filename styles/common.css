@@ -49,7 +49,6 @@ html {
 	background-color: var(--color-bg);
 }
 
-
 .menu,
 main {
 	inline-size: min(var(--page-width), 100% - 2 * var(--page-margin));
@@ -109,7 +108,6 @@ mark {
 	color: var(--color-bg);
 }
 
-/* nav sticky */
 .menu {
 	position: sticky;
 	inset-block-start: 0;
@@ -117,8 +115,8 @@ mark {
 	background-color: var(--color-bg);
 	/* cover the pull quote, left and right only */
 	box-shadow:
-	calc(-1 * var(--space-xs)) 0 0 var(--color-bg),
-	var(--space-xs) 0 0 var(--color-bg);
+		calc(-1 * var(--space-xs)) 0 0 var(--color-bg),
+		var(--space-xs) 0 0 var(--color-bg);
 	padding-block: var(--space-sm);
 	/* underline */
 	border-block-end: var(--line-thick) solid;
@@ -128,53 +126,53 @@ mark {
 	gap: var(--space-xs);
 
 	inline-size: 100%;
+	/* full-width background; content and main text aligned */
 	padding-inline: max(var(--page-margin), (100% - var(--page-width)) / 2);
-}
 
+	a {
+		text-decoration: none;
+	}
 
-.menu a {
-	text-decoration: none;
-}
+	ol {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-xs);
 
-/* hover to fill the nav outline to make it soild */
-.menu ol a:hover,
-.menu ol a:focus-visible {
-	border-style: solid;
-}
+		a {
+			display: block;
+			padding: var(--space-xs);
+			border: var(--line-thin) dashed;
+			color: inherit;
+			font-size: var(--type-md);
+			line-height: var(--lineheight-sm);
 
-.menu ol {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: var(--space-xs);
-}
+			/* hover fills in the dashed outline to make it solid */
+			&:hover,
+			&:focus-visible {
+				border-style: solid;
+			}
+		}
+	}
 
-.menu ol a {
-	display: block;
-	padding: var(--space-xs);
-	border: var(--line-thin) dashed;
-	color: inherit;
-	font-size: var(--type-md);
-	line-height: var(--lineheight-sm);
-}
+	.coupon-label {
+		display: block;
+		font-size: calc(var(--type-xs) * 0.75);
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+	}
 
-.menu .coupon-label {
-	display: block;
-	font-size: calc(var(--type-xs) * 0.75);
-	text-transform: uppercase;
-	letter-spacing: 0.05em;
-}
+	/* the current page's coupon is "used": filled with solid color */
+	.current {
+		border-style: solid;
+		background-color: var(--color-fg);
+		color: var(--color-bg);
+		border-color: var(--color-fg);
 
-/* after being used（clicking nav）change to soild color */
-.menu .current {
-	border-style: solid;
-	background-color: var(--color-fg);
-	color: var(--color-bg);
-	border-color: var(--color-fg);
-}
-
-/* show though the outline */
-.menu .current:focus-visible {
-	outline-offset: calc(-2 * var(--line-thick));
+		/* move the focus outline inside the box, so it shows against the filled coupon */
+		&:focus-visible {
+			outline-offset: calc(-2 * var(--line-thick));
+		}
+	}
 }
 
 .article-header {
@@ -206,8 +204,6 @@ mark {
 
 }
 
-
-/* every element that follows a sibling gets top margin*/
 section {
 	padding-block: var(--space-md);
 
@@ -221,14 +217,9 @@ section {
 		border-block-start: var(--line-thin) dashed;
 	}
 
-	.section-title {
+	/* The main text uses a darker ink color to ensure readability; the original ink color is used only for numbering and color blocks. */
+	.section-title, p {
 		color: var(--color-ink);
-		font-family: var(--font-head);
-	}
-
-	p {
-		color: var(--color-ink);
-
 	}
 }
 
@@ -237,7 +228,7 @@ section {
 	max-inline-size: min(30rem, 100% - 2 * var(--space-xs));
 	margin: var(--space-md) auto;
 	border: var(--line-thin) solid var(--color-fg);
-	/* adding a little background color for the quote */
+	/* tinted frame around the card */
 	outline: var(--space-xs) solid color-mix(in srgb, var(--color-fg) 25%, var(--color-cards));
 	background-color: var(--color-cards);
 
@@ -246,39 +237,42 @@ section {
 	line-height: var(--lineheight-sm);
 	text-align: center;
 	rotate: -1.5deg;
-}
 
-.pull-quote p {
-	padding: var(--space-sm);
-}
+	p {
+		padding: var(--space-sm);
+	}
 
-.pull-quote::before,
-.pull-quote::after {
-	display: block;
-	padding: var(--space-xs);
-	font-size: var(--type-sm);
-	font-weight: 700;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-}
+	/* strips at the top and bottom of the card */
+	&::before,
+	&::after {
+		display: block;
+		padding: var(--space-xs);
+		background-color: var(--color-fg);
+	}
 
-.pull-quote::before {
-	content: "Excerpt";
-	background-color: var(--color-fg);
-	color: var(--color-bg);
-	border-block-end: var(--line-thin) solid var(--color-fg);
-}
+	/* top strip with the label excerpt */
+	&::before {
+		content: "Excerpt";
+		color: var(--color-bg);
+		font-size: var(--type-sm);
+		font-weight: 700;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+		border-block-end: var(--line-thin) solid var(--color-fg);
+	}
 
-.pull-quote::after {
-	content: "";
-	background-color: var(--color-fg);
-	border-block-start: var(--line-thin) dashed var(--color-bg);
+	/* bottom strip: empty, with a dashed tear line */
+	&::after {
+		content: "";
+		border-block-start: var(--line-thin) dashed var(--color-bg);
+	}
 }
 
 /* footer */
 footer {
-	border-block-start: var(--line-thick) solid;
-	padding-block: var(--space-sm);
+		border-block-start: var(--line-thick) solid;
+		padding-block: var(--space-sm);
+		text-align: center;
 }
 
 .logo {
@@ -320,6 +314,19 @@ footer {
 		text-anchor: middle;
 	}
 }
+
+.print-note {
+	inline-size: fit-content;
+	margin-block-start: var(--space-sm);
+	padding: var(--space-xs) var(--space-sm);
+	background-color: var(--color-fg);
+	color: var(--color-bg);
+	font-family: var(--font-mono);
+	font-size: var(--type-xs);
+	text-transform: uppercase;
+	margin-inline: auto;
+}
+
 
 @media (prefers-reduced-motion: no-preference) {
 	.logo:hover .logo-eye-white,
@@ -364,6 +371,7 @@ footer {
 		grid-column: 2;
 	}
 
+	/* except the heading, which sits in the left column */
 	.article section > h2 {
 		grid-column: 1;
 		/* heading spans all rows so it can stay sticky for the whole section; 20 = more rows than any section has */
@@ -371,31 +379,17 @@ footer {
 		position: sticky;
 		inset-block-start: calc(var(--space-lg) * 2);
 		flex-direction: column;
+
+		.section-number {
+			font-size: var(--type-xl);
+			line-height: 1;
+		}
 	}
 
-	.article section > h2 .section-number {
-		font-size: var(--type-xl);
-		line-height: 1;
-	}
-
+	/* the first element after the heading starts at the top of its column */
 	.article section > h2 + * {
 		margin-block-start: 0;
 	}
-
-	footer {
-		text-align: end;
-	}
-}
-
-.print-note {
-	margin-block-start: var(--space-sm);
-	padding: var(--space-xs) var(--space-sm);
-	background-color: var(--color-fg);
-	color: var(--color-bg);
-	font-family: var(--font-mono);
-	font-size: var(--type-xs);
-	letter-spacing: 0.05em;
-	text-transform: uppercase;
 }
 
 /* Accessibility */
