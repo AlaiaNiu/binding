@@ -40,6 +40,7 @@ The mark is a sheet of ration stamps. The eye stands for the way we are used to 
 ### Image
 
 The image is an identification card issued by the Common Ration Board to "Anonymous." The holder has no name and no face: the photo is a rough marker drawing, and the eyes are crossed out. The card names the holder's job as Printer, their division as Printed Ephemera, and their room as 01–03, the three essays on this site. It is stamped with the CRB mark and authorizes the holder "to enter the history of graphic design without presentation of a name." The card stands in for all the designers history never recorded, and, since it is issued to every reader, for the reader too.
+- exported at 1520px, 2x 760px display size
 
 ### Accessibility
 
