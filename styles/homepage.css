@@ -2,6 +2,12 @@
 	--color-bg: #d7e4f3;
 }
 
+@media (prefers-color-scheme: dark) {
+	:root {
+		--color-bg: #141a24;
+	}
+}
+
 header {
 	font-family: var(--font-head);
 	text-align: center;
@@ -245,7 +251,7 @@ body > footer {
 	padding-inline: var(--space-xs);
 	font-style: italic;
 	text-transform: uppercase;
-	color: var(--color-accent);
+	color: var(--color-bg);
 	background-color: var(--color-fg);
 
 }
