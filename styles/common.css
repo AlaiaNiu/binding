@@ -54,6 +54,7 @@ html {
 main {
 	inline-size: min(var(--page-width), 100% - 2 * var(--page-margin));
 	margin-inline: auto;
+
 }
 
 body > header {
@@ -174,15 +175,16 @@ h2 {
 }
 
 .article-header {
-	border-block-end: solid;
-	padding-block: var(--space-sm);
+	padding: var(--space-md) var(--space-md) var(--space-sm);
+	background-color: var(--color-fg);
+	color: var(--color-bg);
+	margin-block-start: var(--space-md);
 }
 
 .article-title {
 	font-size: clamp(var(--type-md), 7vw, var(--type-lg));
 	text-transform: uppercase;
 	overflow-wrap: anywhere;
-	color: var(--color-ink);
 	line-height: 1.1;
 }
 
@@ -348,12 +350,6 @@ footer {
 
 	.pull-quote::before {
 		font-size: var(--type-md);
-	}
-
-	.article-header {
-		padding: var(--space-md) var(--space-md) var(--space-sm);
-		background-color: var(--color-fg);
-		color: var(--color-bg);
 	}
 
 	.article-header hgroup {
